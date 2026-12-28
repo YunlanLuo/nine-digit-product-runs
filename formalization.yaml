@@ -1,0 +1,109 @@
+version: "v0.4"
+project:
+  name: "Nine consecutive equal decimal digit products"
+  description: >-
+    Starting at a positive integer n, repeatedly add the product of the
+    decimal digits of the current number. A 757-digit starting value gives
+    nine consecutive equal nonzero digit products, each equal to the same
+    542-digit increment. Two additional witnesses with 278-digit and
+    474-digit starts give eight equal products each. Lean proves the digit
+    lengths, the product equalities and the failure of equality at the
+    next input for each example.
+  authors: ["心夏"]
+  responsible_maintainers: ["心夏"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11B25"]
+sources:
+  - title: "Three explicit decimal runs with prescribed lengths and next products"
+    type: "original-proof"
+    relationship: "other"
+    note: "The specific witnesses and their certificates are presented here. Discovery priority for the existence questions is unknown."
+  - title: "Left to Solve P-0128"
+    location: "https://lefttosolve.com/p/is-there-a-run-of-eight-terms-with-the-same-digit-product-un-p-0128"
+    relationship: "background"
+    note: "The eight-term question motivates the search for a nine-term witness."
+  - title: "OEIS A340907"
+    location: "https://oeis.org/A340907"
+    relationship: "background"
+    note: "Background on runs in the digit-product iteration."
+  - title: "Runs of integers with a constant digit product"
+    authors: ["Valentin Strach"]
+    location: "https://github.com/ValentinStrach/digit-product-runs"
+    relationship: "background"
+    note: "Earlier constructions and formalization of the same iteration."
+  - title: "Solve P-0128 with eight consecutive equal digit products"
+    authors: ["EugeneDraitsev"]
+    location: "https://github.com/lefttosolve2/open-math-agents/pull/345039"
+    relationship: "background"
+    note: "A public eight-term example with a different starting number."
+  - title: "Statement and proof for P-0128"
+    authors: ["drdedge"]
+    location: "https://github.com/lefttosolve2/open-math-agents/pull/364134"
+    relationship: "background"
+    note: "Another public eight-term example with a different starting number."
+related_formalizations:
+  - id: "https://github.com/ValentinStrach/digit-product-runs"
+    relationship: "other"
+    note: "Earlier work on the iteration guided the project. This proof uses a self-contained decimal recursion and fresh certificates."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/345039"
+    relationship: "independent"
+    note: "Different eight-term witness."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/364134"
+    relationship: "independent"
+    note: "Different eight-term witness."
+status:
+  scope: >-
+    Exact verification of three examples. The formal statements do not
+    assert shortestness, discovery priority, a universal maximum, or
+    nonexistence of longer runs. The only placeholders are in the
+    statement-only Challenge module.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex", "ChatGPT Dot"]
+      framework: "Codex and ChatGPT"
+      tool_setup: "Digit and carry search, prime exponent balancing, exact integer arithmetic, Lean proof development and build checks."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "Local CPU and GPU, hosted AI assistance"
+      prompting_notes: "Human-directed search for longer runs and verification of explicit decimal witnesses."
+  notes: >-
+    心夏 directed the investigation and is responsible for the formalization.
+    Codex performed substantial computational search, construction, proof
+    writing and testing. Dot performed additional arithmetic and prior-work
+    checks and contributed a Lean draft. Precise model revisions were not
+    logged consistently. The search software is not part of the proof.
+fidelity:
+  divergences: >-
+    The eight-term witnesses answer the existence question. The nine-term
+    witness strengthens the requested length. Each statement additionally
+    specifies digit lengths and the behavior at the next input. The
+    defining equation determines the ordinary decimal digit product uniquely.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The project checked all witnesses with Python integers and inspected the Lean axiom reports. No external human peer review is claimed."
+alignment:
+  namespace: "NineDigitRuns"
+  statements:
+    - source: "Nine equal products from the 757-digit witness"
+      lean: "NineDigitRuns.nineTerms"
+      module: "Solution"
+      status: "proved"
+      note: "The product at input index nine is zero."
+    - source: "Eight equal products from the 278-digit witness"
+      lean: "NineDigitRuns.eightShort"
+      module: "Solution"
+      status: "proved"
+      note: "The next product divided by the step is 12706092/125."
+    - source: "Eight equal products from the 474-digit witness"
+      lean: "NineDigitRuns.eightTerms"
+      module: "Solution"
+      status: "proved"
+      note: "The product at input index eight is zero."
